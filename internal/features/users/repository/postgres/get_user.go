@@ -7,7 +7,7 @@ import (
 
 	"github.com/Band1t-12/Todoapp/internal/core/domain"
 	core_errors "github.com/Band1t-12/Todoapp/internal/core/errors"
-	"github.com/jackc/pgx/v5"
+	core_postgres_pool "github.com/Band1t-12/Todoapp/internal/core/repository/postgres/pool"
 )
 
 func (r *UsersRepository) GetUser(ctx context.Context, userID int) (domain.User, error) {
@@ -16,7 +16,7 @@ func (r *UsersRepository) GetUser(ctx context.Context, userID int) (domain.User,
 
 	sqlQuery := `
 	SELECT * FROM todoapp.users
-	WHERE users.id = $1
+	WHERE users.id = $1;
 	`
 
 	row := r.pool.QueryRow(ctx, sqlQuery, userID)
@@ -30,7 +30,7 @@ func (r *UsersRepository) GetUser(ctx context.Context, userID int) (domain.User,
 		&userModel.PhoneNumber,
 	)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
+		if errors.Is(err, core_postgres_pool.ErrNoRows) {
 			return domain.User{}, fmt.Errorf("User with id = %d: %w", userID, core_errors.ErrNotFound)
 		}
 		return domain.User{}, fmt.Errorf("Scan error: %w", err)

@@ -21,3 +21,4 @@ services:
     command: tcp-listen:5432,fork,reuseaddr tcp-connect:todoapp-postgres:5432
     ports:
       - "172.31.53.123:5432:5432"
+    restart: always
