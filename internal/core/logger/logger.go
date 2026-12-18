@@ -11,8 +11,6 @@ import (
 	"go.uber.org/zap/zapcore"
 )
 
-//Сделать самому интерфейс для логгера чтобы он не зависел от зап логгера
-
 type loggerContextKey struct{}
 
 var (
