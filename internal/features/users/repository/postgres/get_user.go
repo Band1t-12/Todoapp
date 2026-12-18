@@ -16,7 +16,7 @@ func (r *UsersRepository) GetUser(ctx context.Context, userID int) (domain.User,
 
 	sqlQuery := `
 	SELECT * FROM todoapp.users
-	WHERE users.id = $1;
+	WHERE id = $1;
 	`
 
 	row := r.pool.QueryRow(ctx, sqlQuery, userID)

@@ -14,7 +14,7 @@ env-cleanup:
 	if [ "$$ans" = "y" ]; then \
 		docker compose down todoapp-postgres && \
 		docker compose down port-forwarder && \
-		sudo rm -rf ${PROJECT_ROOT}/out/pgdata && \
+		sudo rm -rf ${POSTGRES_DATA} && \
 		echo "Файлы окружения очищены."; \
 	else \
 		echo "Очистка окружения отменена"; \
